@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111a33">
+  <meta name="description" content="SkillSwap — teach what you know, learn what you love, and exchange time credits with fellow students.">
+  <title>SkillSwap — Share Skills. Grow Together.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="SkillSwap home">
+        <span class="brand-mark">S</span>
+        <span>skill<span class="brand-accent">swap</span><i>.</i></span>
+      </a>
+      <div class="topbar-actions">
+        <div class="member-switch">
+          <span class="member-avatar" id="memberAvatar">A</span>
+          <label class="sr-only" for="memberSelect">Switch demo member</label>
+          <select id="memberSelect" aria-label="Switch demo member">
+            <option value="alex">Alex Johnson</option>
+            <option value="sarah">Sarah Williams</option>
+            <option value="david">David Smith</option>
+            <option value="emma">Emma Brown</option>
+          </select>
+          <span class="chevron">⌄</span>
+        </div>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">☾</button>
+        <button class="reset-button" id="resetDemo" type="button">↻ <span>Reset demo</span></button>
+      </div>
+    </header>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-link active" type="button" data-page="marketplace"><span>◈</span> Marketplace</button>
+      <button class="nav-link" type="button" data-page="wallet"><span>▣</span> Credit wallet</button>
+      <button class="nav-link" type="button" data-page="sessions"><span>▦</span> My sessions</button>
+      <button class="nav-link" type="button" data-page="mentor"><span>✦</span> Mentor desk</button>
+    </nav>
+
+    <main id="top" class="main-content">
+      <!-- MARKETPLACE PAGE: the hero and overview belong only to this page. -->
+      <section class="page active marketplace-page" id="page-marketplace" data-page-panel="marketplace">
+        <div class="marketplace-intro">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> PEER-TO-PEER LEARNING COMMUNITY</div>
+          <h1 id="heroTitle">Your skills are<br><em>someone's next</em> big thing.</h1>
+          <p>Teach what you know. Learn what you love. Trade knowledge with students and grow together — one hour at a time.</p>
+          <div class="hero-actions">
+            <button class="button button-light" id="exploreSkills" type="button">Explore skills <span>↗</span></button>
+            <span class="hero-note">No money. Just shared time and talent.</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="art-card art-card-main"><span class="art-symbol">✳</span><strong>Learn<br>together.</strong><small>SKILL EXCHANGE</small></div>
+          <div class="art-card art-card-float"><span>↗</span><div><strong>+3 credits</strong><small>Knowledge shared</small></div></div>
+          <div class="art-bubble bubble-one">✦</div><div class="art-bubble bubble-two">⌘</div>
+        </div>
+        <div class="hero-footer">
+          <span class="roll-number">STUDENT ROLL NO. <strong>2601040008</strong></span>
+          <span class="hero-micro">TEACH 01 HOUR · LEARN 01 HOUR</span>
+        </div>
+      </section>
+
+      <section class="dashboard-strip" aria-label="Your learning overview">
+        <article class="metric-card"><div class="metric-icon violet">◉</div><div><span class="metric-label">Your credit balance</span><strong id="headerBalance">10 <small>credits</small></strong></div><span class="metric-foot">Ready to learn</span></article>
+        <article class="metric-card"><div class="metric-icon mint">✦</div><div><span class="metric-label">Skills to explore</span><strong id="headerSkillCount">12</strong></div><span class="metric-foot">Across 6 categories</span></article>
+        <article class="metric-card"><div class="metric-icon amber">◷</div><div><span class="metric-label">Active bookings</span><strong id="headerActiveCount">0 <small>/ 3</small></strong></div><span class="metric-foot">Keep learning moving</span></article>
+      </section>
+        </div><!-- /.marketplace-intro -->
+
+        <div class="section-header marketplace-heading">
+          <div><div class="section-kicker">FIND YOUR NEXT SKILL</div><h2>Explore the marketplace<span class="heading-period">.</span></h2><p>Small sessions. Big progress. Find a mentor who knows what you want to learn.</p></div>
+          <div class="marketplace-side-note"><span class="sparkle">✧</span><span><strong>Good at something?</strong><br>Share it on the Mentor Desk.</span></div>
+        </div>
+
+        <div class="market-tools">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search a skill or mentor..." autocomplete="off"><kbd>/</kbd></label>
+          <label class="filter-control"><span class="sr-only">Filter by category</span><select id="categoryFilter"><option value="">All categories</option><option>Technology</option><option>Design</option><option>Languages</option><option>Music</option><option>Academics</option><option>Business</option></select></label>
+          <label class="filter-control"><span class="sr-only">Filter by level</span><select id="levelFilter"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+          <label class="filter-control"><span class="sr-only">Sort offers</span><select id="sortFilter"><option value="featured">Featured</option><option value="cost-asc">Lowest credits</option><option value="cost-desc">Highest credits</option><option value="rating-desc">Top rated</option></select></label>
+        </div>
+        <div class="results-row"><span id="resultCount">12 skills available</span><button class="text-button" id="clearFilters" type="button">Clear filters ↗</button></div>
+        <div id="recommendationPanel" class="recommendation-panel hidden"></div>
+        <div id="offerGrid" class="offer-grid" aria-live="polite"></div>
+        <div class="community-band"><div class="community-icon">✳</div><div><strong>Know something worth sharing?</strong><span>Turn your knowledge into credits and help another student level up.</span></div><button class="button button-dark" type="button" data-go-page="mentor">Become a mentor <span>↗</span></button></div>
+      </section>
+
+      <!-- WALLET PAGE -->
+      <section class="page" id="page-wallet" data-page-panel="wallet">
+        <div class="section-header"><div><div class="section-kicker">YOUR TIME, YOUR CURRENCY</div><h2>Credit wallet<span class="heading-period">.</span></h2><p>Every credit is accounted for. Teach to earn, learn to spend.</p></div><button class="button button-outline" id="exportLedger" type="button">↓ Export ledger CSV</button></div>
+        <div class="wallet-layout">
+          <article class="wallet-hero-card"><div class="wallet-card-top"><span class="wallet-chip">SKILLSWAP WALLET</span><span class="wallet-card-mark">◈</span></div><span class="wallet-balance-label">AVAILABLE BALANCE</span><strong id="walletBalance">10</strong><span class="wallet-credit-word">TIME CREDITS</span><div class="wallet-card-bottom"><span id="walletMemberName">Alex Johnson</span><span>•••• 2608</span></div></article>
+          <div class="wallet-explainer"><div class="wallet-explainer-icon">↔</div><h3>Time is the currency.</h3><p>Book a session to spend credits. When a mentor completes your session, they receive those credits. Cancellations follow the two-hour refund policy.</p><div class="wallet-rule"><span>01</span> 1 session costs 1–5 credits</div><div class="wallet-rule"><span>02</span> Every change appears below</div></div>
+        </div>
+        <div class="ledger-card"><div class="ledger-heading"><div><div class="section-kicker">FULL TRANSPARENCY</div><h3>Transaction history</h3></div><span class="ledger-count" id="ledgerCount">0 transactions</span></div><div class="table-wrap"><table class="ledger-table"><thead><tr><th>TRANSACTION</th><th>SESSION</th><th>DATE & TIME</th><th>TYPE</th><th class="align-right">AMOUNT</th></tr></thead><tbody id="ledgerBody"></tbody></table></div><div id="ledgerEmpty" class="empty-state hidden"><span>◈</span><strong>No transactions yet</strong><p>Your bookings, refunds and teaching earnings will appear here.</p></div><div class="ledger-total"><span>Starting credits + all transactions</span><strong id="ledgerReconciliation">10 credits</strong></div></div>
+      </section>
+
+      <!-- MY SESSIONS PAGE -->
+      <section class="page" id="page-sessions" data-page-panel="sessions">
+        <div class="section-header"><div><div class="section-kicker">YOUR LEARNING JOURNEY</div><h2>My sessions<span class="heading-period">.</span></h2><p>Keep track of what you're learning and the people you're learning from.</p></div><div class="session-summary" id="sessionSummary">0 sessions</div></div>
+        <div class="session-tabs" role="group" aria-label="Filter sessions"><button class="session-tab active" type="button" data-session-filter="all">All sessions</button><button class="session-tab" type="button" data-session-filter="Booked">Upcoming</button><button class="session-tab" type="button" data-session-filter="Completed">Completed</button><button class="session-tab" type="button" data-session-filter="Cancelled">Cancelled</button></div>
+        <div id="sessionList" class="session-list"></div>
+      </section>
+
+      <!-- MENTOR DESK PAGE -->
+      <section class="page" id="page-mentor" data-page-panel="mentor">
+        <div class="section-header"><div><div class="section-kicker">PASS IT FORWARD</div><h2>Mentor desk<span class="heading-period">.</span></h2><p>Create an offer, manage your teaching sessions and earn credits.</p></div><div class="mentor-badge"><span>✦</span> Share what you know</div></div>
+        <div class="mentor-layout">
+          <section class="form-card"><div class="form-card-heading"><div class="form-icon">＋</div><div><h3>Create a skill offer</h3><p>Make your knowledge available to the community.</p></div></div>
+            <form id="offerForm" novalidate>
+              <label class="field-label" for="offerTitle">Skill title <span>*</span></label><input class="form-input" id="offerTitle" type="text" maxlength="70" placeholder="e.g. Python for absolute beginners" required>
+              <div class="form-row"><div><label class="field-label" for="offerCategory">Category <span>*</span></label><select class="form-input" id="offerCategory" required><option value="">Choose category</option><option>Technology</option><option>Design</option><option>Languages</option><option>Music</option><option>Academics</option><option>Business</option></select></div><div><label class="field-label" for="offerLevel">Level <span>*</span></label><select class="form-input" id="offerLevel" required><option value="">Choose level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div></div>
+              <div class="form-row"><div><label class="field-label" for="offerDuration">Duration <span>*</span></label><select class="form-input" id="offerDuration"><option value="30">30 minutes</option><option value="60">60 minutes</option></select></div><div><label class="field-label" for="offerCost">Credit cost <span>*</span></label><select class="form-input" id="offerCost"><option value="1">1 credit</option><option value="2">2 credits</option><option value="3" selected>3 credits</option><option value="4">4 credits</option><option value="5">5 credits</option></select></div></div>
+              <div class="slots-heading"><div><label class="field-label">Available time slots <span>*</span></label><small>Add at least one slot within the next 7 days.</small></div><button class="add-slot-button" id="addSlotField" type="button">＋ Add slot</button></div>
+              <div id="slotFields" class="slot-fields"><div class="slot-input-row"><input class="form-input slot-datetime" type="datetime-local" required aria-label="Available slot 1"><span class="slot-index">01</span></div></div>
+              <button class="button button-primary form-submit" type="submit">Publish offer <span>↗</span></button><p id="offerFormMessage" class="form-message" aria-live="polite"></p>
+            </form>
+          </section>
+          <aside class="mentor-aside"><div class="mentor-tip-card"><span class="tip-spark">✦</span><div class="section-kicker">MENTOR TIP</div><h3>Teach one hour.<br><em>Learn one hour.</em></h3><p>Clear titles and a few upcoming time slots make it easier for students to find and book your offer.</p></div><div class="leaderboard-card"><div class="leaderboard-heading"><div><div class="section-kicker">COMMUNITY SPOTLIGHT</div><h3>Top mentors</h3></div><span>↗</span></div><div id="leaderboardList"></div></div></aside>
+        </div>
+        <div class="mentor-bookings-card"><div class="ledger-heading"><div><div class="section-kicker">YOUR TEACHING SCHEDULE</div><h3>Bookings on your offers</h3></div><span class="ledger-count" id="mentorBookingCount">0 bookings</span></div><div id="mentorBookingList" class="mentor-booking-list"></div></div>
+        <div class="mentor-bookings-card"><div class="ledger-heading"><div><div class="section-kicker">YOUR LISTINGS</div><h3>Published offers</h3></div><span class="ledger-count" id="myOfferCount">0 offers</span></div><div id="myOfferList" class="my-offer-list"></div></div>
+      </section>
+
+      <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark">S</span><span>skill<span class="brand-accent">swap</span><i>.</i></span></a><span>Teach one hour. Learn one hour. Keep every credit honest.</span><span class="footer-roll">ROLL NO. 2601040008</span></footer>
+    </main>
+  </div>
+
+  <!-- BOOKING MODAL -->
+  <dialog class="app-dialog" id="bookingDialog">
+    <form method="dialog" class="dialog-shell"><button class="dialog-close" aria-label="Close" value="close">×</button><div class="dialog-kicker">BOOK A LEARNING SESSION</div><h2 id="bookingDialogTitle">Choose a time</h2><p class="dialog-description" id="bookingDialogDescription">Select an available slot for your session.</p><div id="bookingSlotList" class="booking-slot-list"></div><div class="dialog-footer"><span id="bookingCostLabel">Session cost</span><button class="button button-primary" id="confirmBooking" type="button" disabled>Confirm booking <span>↗</span></button></div></form>
+  </dialog>
+
+  <!-- REVIEW MODAL -->
+  <dialog class="app-dialog review-dialog" id="reviewDialog">
+    <form method="dialog" class="dialog-shell" id="reviewForm"><button class="dialog-close" aria-label="Close" value="close">×</button><div class="dialog-kicker">SHARE YOUR EXPERIENCE</div><h2>Rate your session<span class="heading-period">.</span></h2><p class="dialog-description" id="reviewSessionTitle">How was your learning experience?</p><input type="hidden" id="reviewBookingId"><label class="field-label" for="reviewRating">Your rating</label><select class="form-input" id="reviewRating" required><option value="">Choose a rating</option><option value="5">★★★★★ — Excellent</option><option value="4">★★★★ — Very good</option><option value="3">★★★ — Good</option><option value="2">★★ — Fair</option><option value="1">★ — Needs improvement</option></select><label class="field-label" for="reviewText">Your review (optional)</label><textarea class="form-input review-textarea" id="reviewText" maxlength="300" placeholder="What did you enjoy or learn?"></textarea><div class="dialog-footer"><span>One rating per completed session</span><button class="button button-primary" type="submit">Submit review <span>↗</span></button></div></form>
+  </dialog>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon" id="toastIcon">✓</span><span id="toastMessage">Done</span></div>
+</body>
+</html>
